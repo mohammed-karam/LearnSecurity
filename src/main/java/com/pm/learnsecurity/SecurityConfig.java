@@ -9,6 +9,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -21,6 +22,7 @@ import java.util.Arrays;
 
 @Configuration
 @EnableWebSecurity // tell spring that we need to define our security auth
+@EnableMethodSecurity // is required for @PreAuthorize(...) to work
 public class SecurityConfig {
 
     @Autowired
@@ -36,10 +38,10 @@ public class SecurityConfig {
                                     .permitAll()
                                 .requestMatchers("/user/**")
                                 .permitAll()
-                                .requestMatchers(HttpMethod.POST , "/rooms")
-                                .hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET,"/rooms").hasAnyRole("ADMIN","STAFF")
-                                .requestMatchers(HttpMethod.GET,"/rooms/**").hasAnyRole("ADMIN","STAFF","GUEST")
+//                                .requestMatchers(HttpMethod.POST , "/rooms")
+//                                .hasRole("ADMIN")
+//                                .requestMatchers(HttpMethod.GET,"/rooms").hasAnyRole("ADMIN","STAFF")
+//                                .requestMatchers(HttpMethod.GET,"/rooms/**").hasAnyRole("ADMIN","STAFF","GUEST")
                                         .anyRequest().authenticated())
 
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

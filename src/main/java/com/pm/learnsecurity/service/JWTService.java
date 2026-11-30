@@ -17,7 +17,7 @@ public class JWTService {
 
     public String generateToken(String username, String role) {
         HashMap<String, Object> claims = new HashMap<>();
-        claims.put("Role",role);
+        claims.put("role",role);
         return Jwts
                 .builder()
                 .setSubject(username)

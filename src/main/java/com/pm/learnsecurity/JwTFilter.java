@@ -38,9 +38,14 @@ public class JwTFilter extends OncePerRequestFilter {
         if (token != null && !jwtService.isTokenExpired(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
 
             Claims claims = jwtService.verifySignatureAndExtractAllClaims(token);
-            String role = (String) claims.get("role");
-            List<SimpleGrantedAuthority> simpleGrantedAuthorities = List.of(new SimpleGrantedAuthority("ROLE_" + role));
 
+            Role role = Role.valueOf("ROLE_" + claims.get("role", String.class));
+
+            List<SimpleGrantedAuthority> simpleGrantedAuthorities = new ArrayList<>(List.of(new SimpleGrantedAuthority(role.name())));
+
+            role.getPermissions().forEach(
+                    permission -> simpleGrantedAuthorities.add(new SimpleGrantedAuthority(permission.name()))
+            );
             UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken
                     = new UsernamePasswordAuthenticationToken(claims.getSubject(), null, simpleGrantedAuthorities);
 

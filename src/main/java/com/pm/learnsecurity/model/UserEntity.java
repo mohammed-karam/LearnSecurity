@@ -1,5 +1,6 @@
 package com.pm.learnsecurity.model;
 
+import com.pm.learnsecurity.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,5 +24,6 @@ public class UserEntity {
     @Column(name = "is_active")
     private Boolean isActive;
     @Column(name = "role")
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 }

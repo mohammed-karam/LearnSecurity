@@ -1,5 +1,6 @@
 package com.pm.learnsecurity.controller;
 
+import com.pm.learnsecurity.Role;
 import com.pm.learnsecurity.model.AuthRequest;
 import com.pm.learnsecurity.model.UserEntity;
 import com.pm.learnsecurity.repository.UserRepository;
@@ -30,7 +31,7 @@ public class UserController {
     private JWTService jwtService;
 
     @PostMapping("/encodePassword")
-    public void saveUserWithEncodedPassword(@RequestParam String username, @RequestParam String password, @RequestParam String role) {
+    public void saveUserWithEncodedPassword(@RequestParam String username, @RequestParam String password, @RequestParam Role role) {
         UserEntity userEntity = new UserEntity();
         userEntity.setUsername(username);
         userEntity.setPassword(passwordEncoder.encode(password));
